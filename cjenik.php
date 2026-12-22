@@ -193,6 +193,33 @@ include "dijelovi/zaglavlje.php";
         </p>
       </section>
 
+      <?php
+      const CIJENA_PO_RACUNALU = 12;
+      const POPUST = 0.10;
+      const PRAG_POPUSTA = 20;
+      ?>
+      <h2>Održavanje računala</h2>
+      <table>
+          <tr>
+              <th>Broj računala</th>
+              <th>Mjesečno</th>
+          </tr>
+          <?php for ($racunala = 5; $racunala <= 50; $racunala += 5): ?>
+              <?php
+              $iznos = $racunala * CIJENA_PO_RACUNALU;
+              $klasa = "";
+              if ($racunala >= PRAG_POPUSTA) {
+                  $iznos = $iznos * (1 - POPUST);
+                  $klasa = "popust";
+              }
+              ?>
+              <tr class="<?php echo $klasa; ?>">
+                  <td><?php echo $racunala; ?></td>
+                  <td><?php echo formatirajCijenu($iznos); ?></td>
+              </tr>
+          <?php endfor; ?>
+      </table>
+
       <section class="form-section">
         <h2 class="section-title">Zatražite ponudu po mjeri</h2>
         <p class="section-subtitle">
