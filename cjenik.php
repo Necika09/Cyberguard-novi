@@ -33,14 +33,51 @@ if (!isset($usluge)) {
 
 $zbrojUkupno = 0;
 
-$paket1_naziv = "Basic Audit";
-$paket1_cijena = "850";
-
-$paket2_naziv = "Pro Pentest";
-$paket2_cijena = "2.200";
-
-$paket3_naziv = "Enterprise SOC";
-$paket3_cijena = "1.500";
+$paketi = [
+    [
+        "naziv" => "Basic Audit",
+        "opis" => "Za manje tvrtke i web trgovine",
+        "cijena" => 850,
+        "period" => "/ jednokratno",
+        "slika" => "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80",
+        "alt" => "Izvorni kod i bazični pregled ranjivosti za paket Basic Audit",
+        "znacajke" => [
+            "Automatizirano skeniranje ranjivosti",
+            "Analiza SSL/TLS certifikata",
+            "Pregled javno izloženih servisa",
+            "Sažeto izvješće s preporukama"
+        ]
+    ],
+    [
+        "naziv" => "Pro Pentest",
+        "opis" => "Za srednje tvrtke i web aplikacije",
+        "cijena" => 2200,
+        "period" => "/ po sustavu",
+        "slika" => "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80",
+        "alt" => "Terminal s etičkim hakerskim skriptama za paket Pro Pentest",
+        "znacajke" => [
+            "Potpuni manualni penetracijski test",
+            "OWASP Top 10 provjera ranjivosti",
+            "Simulacija Phishing kampanje",
+            "Detaljno tehničko i menadžersko izvješće",
+            "Verifikacijsko re-testiranje nakon popravaka"
+        ]
+    ],
+    [
+        "naziv" => "Enterprise SOC",
+        "opis" => "Za organizacije s visokim rizikom",
+        "cijena" => 1500,
+        "period" => "/ mjesečno",
+        "slika" => "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80",
+        "alt" => "Centar za 24/7 nadzor sigurnosnih operacija za paket Enterprise SOC",
+        "znacajke" => [
+            "24/7/365 kontinuirani nadzor mreže",
+            "SIEM i EDR implementacija",
+            "Odziv na incidente u roku od 15 minuta",
+            "Redoviti mjesečni sigurnosni auditi"
+        ]
+    ]
+];
 
 include "dijelovi/zaglavlje.php";
 ?>
@@ -53,69 +90,27 @@ include "dijelovi/zaglavlje.php";
       </p>
 
       <div class="grid-container">
+        <?php foreach ($paketi as $paket): ?>
         <div class="card price-card">
           <img
-            src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80"
-            alt="Izvorni kod i bazični pregled ranjivosti za paket Basic Audit"
+            src="<?php echo $paket['slika']; ?>"
+            alt="<?php echo $paket['alt']; ?>"
             class="card-img"
           />
-          <h3><?php echo $paket1_naziv; ?></h3>
-          <p>Za manje tvrtke i web trgovine</p>
+          <h3><?php echo $paket["naziv"]; ?></h3>
+          <p><?php echo $paket["opis"]; ?></p>
           <div class="price-tag">
-            <?php echo $paket1_cijena; ?> €
-            <small>/ jednokratno</small>
+            <?php echo formatirajCijenu($paket["cijena"]); ?>
+            <small><?php echo $paket["period"]; ?></small>
           </div>
           <ul>
-            <li>Automatizirano skeniranje ranjivosti</li>
-            <li>Analiza SSL/TLS certifikata</li>
-            <li>Pregled javno izloženih servisa</li>
-            <li>Sažeto izvješće s preporukama</li>
+            <?php foreach ($paket["znacajke"] as $znacajka): ?>
+              <li><?php echo $znacajka; ?></li>
+            <?php endforeach; ?>
           </ul>
           <a href="kontakt.php" class="btn">Odaberi paket</a>
         </div>
-
-        <div class="card price-card">
-          <img
-            src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80"
-            alt="Terminal s etičkim hakerskim skriptama za paket Pro Pentest"
-            class="card-img"
-          />
-          <h3><?php echo $paket2_naziv; ?></h3>
-          <p>Za srednje tvrtke i web aplikacije</p>
-          <div class="price-tag">
-            <?php echo $paket2_cijena; ?> €
-            <small>/ po sustavu</small>
-          </div>
-          <ul>
-            <li>Potpuni manualni penetracijski test</li>
-            <li>OWASP Top 10 provjera ranjivosti</li>
-            <li>Simulacija Phishing kampanje</li>
-            <li>Detaljno tehničko i menadžersko izvješće</li>
-            <li>Verifikacijsko re-testiranje nakon popravaka</li>
-          </ul>
-          <a href="kontakt.php" class="btn">Odaberi paket</a>
-        </div>
-
-        <div class="card price-card">
-          <img
-            src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80"
-            alt="Centar za 24/7 nadzor sigurnosnih operacija za paket Enterprise SOC"
-            class="card-img"
-          />
-          <h3><?php echo $paket3_naziv; ?></h3>
-          <p>Za organizacije s visokim rizikom</p>
-          <div class="price-tag">
-            <?php echo $paket3_cijena; ?> €
-            <small>/ mjesečno</small>
-          </div>
-          <ul>
-            <li>24/7/365 kontinuirani nadzor mreže</li>
-            <li>SIEM i EDR implementacija</li>
-            <li>Odziv na incidente u roku od 15 minuta</li>
-            <li>Redoviti mjesečni sigurnosni auditi</li>
-          </ul>
-          <a href="kontakt.php" class="btn">Odaberi paket</a>
-        </div>
+        <?php endforeach; ?>
       </div>
 
       <section class="card cjenik-tabela-sekcija">
