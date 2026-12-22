@@ -9,9 +9,6 @@ $pozdrav = pozdravPremaSatu($sat);
 $naslovStranice = "Početna";
 $trenutnaStranica = "index";
 
-$naslovStranice = "Početna";
-$trenutnaStranica = "index";
-
 include "dijelovi/zaglavlje.php";
 ?>
 
